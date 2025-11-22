@@ -1,0 +1,413 @@
+{
+  "formName": "userRegistration",
+  "formTitle": "User Registration Form",
+  "fields": [
+    {
+      "name": "username",
+      "type": "text",
+      "label": "Username",
+      "placeholder": "Enter your username",
+      "value": "",
+      "disabled": false,
+      "readonly": false,
+      "validators": [
+        {
+          "name": "required",
+          "message": "Username is required"
+        },
+        {
+          "name": "minLength",
+          "value": 3,
+          "message": "Username must be at least 3 characters"
+        },
+        {
+          "name": "maxLength",
+          "value": 20
+        },
+        {
+          "name": "pattern",
+          "value": "^[a-zA-Z0-9_]+$",
+          "message": "Username can only contain letters, numbers, and underscores"
+        }
+      ],
+      "minLength": 3,
+      "maxLength": 20,
+      "autocomplete": "username",
+      "cssClass": "col-6",
+      "description": "Choose a unique username for your account",
+      "debounceTime": 300
+    },
+    {
+      "name": "email",
+      "type": "email",
+      "label": "Email Address",
+      "placeholder": "your.email@example.com",
+      "validators": [
+        {
+          "name": "required"
+        },
+        {
+          "name": "email",
+          "message": "Please enter a valid email address"
+        }
+      ],
+      "asyncValidators": [
+        {
+          "name": "uniqueEmail",
+          "debounce": 500,
+          "message": "This email is already registered"
+        }
+      ],
+      "autocomplete": "email",
+      "cssClass": "col-6",
+      "tooltip": "We'll send a verification email to this address"
+    },
+    {
+      "name": "password",
+      "type": "password",
+      "label": "Password",
+      "placeholder": "Enter a strong password",
+      "validators": [
+        {
+          "name": "required"
+        },
+        {
+          "name": "minLength",
+          "value": 8,
+          "message": "Password must be at least 8 characters"
+        },
+        {
+          "name": "pattern",
+          "value": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]",
+          "message": "Password must contain uppercase, lowercase, number, and special character"
+        }
+      ],
+      "autocomplete": "new-password",
+      "cssClass": "col-6",
+      "description": "Must be at least 8 characters with mixed case, numbers, and symbols",
+      "updateOn": "blur"
+    },
+    {
+      "name": "confirmPassword",
+      "type": "password",
+      "label": "Confirm Password",
+      "placeholder": "Re-enter your password",
+      "validators": [
+        {
+          "name": "required"
+        }
+      ],
+      "autocomplete": "new-password",
+      "cssClass": "col-6"
+    },
+    {
+      "name": "age",
+      "type": "number",
+      "label": "Age",
+      "placeholder": "Enter your age",
+      "validators": [
+        {
+          "name": "required"
+        },
+        {
+          "name": "min",
+          "value": 18,
+          "message": "You must be at least 18 years old"
+        },
+        {
+          "name": "max",
+          "value": 120
+        }
+      ],
+      "min": 18,
+      "max": 120,
+      "step": 1,
+      "cssClass": "col-4"
+    },
+    {
+      "name": "phone",
+      "type": "tel",
+      "label": "Phone Number",
+      "placeholder": "+1 (555) 123-4567",
+      "validators": [
+        {
+          "name": "pattern",
+          "value": "^[+]?[(]?[0-9]{1,4}[)]?[-\\s.]?[(]?[0-9]{1,4}[)]?[-\\s.]?[0-9]{1,9}$",
+          "message": "Please enter a valid phone number"
+        }
+      ],
+      "autocomplete": "tel",
+      "cssClass": "col-4",
+      "mask": "+1 (999) 999-9999"
+    },
+    {
+      "name": "website",
+      "type": "url",
+      "label": "Website",
+      "placeholder": "https://example.com",
+      "validators": [
+        {
+          "name": "pattern",
+          "value": "^https?://.*",
+          "message": "Website must start with http:// or https://"
+        }
+      ],
+      "autocomplete": "url",
+      "cssClass": "col-4",
+      "prefix": "🌐"
+    },
+    {
+      "name": "country",
+      "type": "select",
+      "label": "Country",
+      "placeholder": "Select your country",
+      "validators": [
+        {
+          "name": "required"
+        }
+      ],
+      "options": [
+        {
+          "label": "United States",
+          "value": "US",
+          "icon": "🇺🇸"
+        },
+        {
+          "label": "United Kingdom",
+          "value": "UK",
+          "icon": "🇬🇧"
+        },
+        {
+          "label": "Canada",
+          "value": "CA",
+          "icon": "🇨🇦"
+        },
+        {
+          "label": "India",
+          "value": "IN",
+          "icon": "🇮🇳"
+        },
+        {
+          "label": "Australia",
+          "value": "AU",
+          "icon": "🇦🇺"
+        }
+      ],
+      "searchable": true,
+      "clearable": true,
+      "cssClass": "col-6"
+    },
+    {
+      "name": "state",
+      "type": "select",
+      "label": "State/Province",
+      "placeholder": "Select your state",
+      "validators": [
+        {
+          "name": "required"
+        }
+      ],
+      "options": [],
+      "showIf": {
+        "field": "country",
+        "operator": "==",
+        "value": "US"
+      },
+      "cssClass": "col-6"
+    },
+    {
+      "name": "gender",
+      "type": "radio",
+      "label": "Gender",
+      "validators": [
+        {
+          "name": "required"
+        }
+      ],
+      "options": [
+        {
+          "label": "Male",
+          "value": "male"
+        },
+        {
+          "label": "Female",
+          "value": "female"
+        },
+        {
+          "label": "Other",
+          "value": "other"
+        },
+        {
+          "label": "Prefer not to say",
+          "value": "not_specified"
+        }
+      ],
+      "cssClass": "col-12"
+    },
+    {
+      "name": "interests",
+      "type": "checkbox",
+      "label": "Interests",
+      "options": [
+        {
+          "label": "Technology",
+          "value": "tech"
+        },
+        {
+          "label": "Sports",
+          "value": "sports"
+        },
+        {
+          "label": "Music",
+          "value": "music"
+        },
+        {
+          "label": "Travel",
+          "value": "travel"
+        },
+        {
+          "label": "Reading",
+          "value": "reading"
+        }
+      ],
+      "multiple": true,
+      "cssClass": "col-12"
+    },
+    {
+      "name": "bio",
+      "type": "textarea",
+      "label": "Bio",
+      "placeholder": "Tell us about yourself...",
+      "validators": [
+        {
+          "name": "maxLength",
+          "value": 500,
+          "message": "Bio must not exceed 500 characters"
+        }
+      ],
+      "rows": 4,
+      "maxLength": 500,
+      "cssClass": "col-12",
+      "description": "Maximum 500 characters"
+    },
+    {
+      "name": "birthdate",
+      "type": "date",
+      "label": "Date of Birth",
+      "validators": [
+        {
+          "name": "required"
+        }
+      ],
+      "max": "2006-01-01",
+      "cssClass": "col-4"
+    },
+    {
+      "name": "appointmentTime",
+      "type": "time",
+      "label": "Preferred Time",
+      "cssClass": "col-4"
+    },
+    {
+      "name": "newsletter",
+      "type": "checkbox",
+      "label": "Subscribe to newsletter",
+      "value": false,
+      "cssClass": "col-12"
+    },
+    {
+      "name": "agreeToTerms",
+      "type": "checkbox",
+      "label": "I agree to the Terms and Conditions",
+      "validators": [
+        {
+          "name": "required",
+          "message": "You must agree to the terms and conditions"
+        }
+      ],
+      "cssClass": "col-12"
+    },
+    {
+      "name": "profilePicture",
+      "type": "file",
+      "label": "Profile Picture",
+      "accept": "image/png, image/jpeg, image/jpg",
+      "maxFileSize": 5242880,
+      "maxFiles": 1,
+      "cssClass": "col-12",
+      "description": "Max file size: 5MB. Accepted formats: PNG, JPG, JPEG"
+    },
+    {
+      "name": "accountType",
+      "type": "radio",
+      "label": "Account Type",
+      "validators": [
+        {
+          "name": "required"
+        }
+      ],
+      "options": [
+        {
+          "label": "Personal",
+          "value": "personal",
+          "description": "For individual use"
+        },
+        {
+          "label": "Business",
+          "value": "business",
+          "description": "For companies and organizations"
+        }
+      ],
+      "cssClass": "col-12"
+    },
+    {
+      "name": "companyName",
+      "type": "text",
+      "label": "Company Name",
+      "placeholder": "Enter your company name",
+      "validators": [
+        {
+          "name": "required",
+          "message": "Company name is required for business accounts"
+        }
+      ],
+      "showIf": {
+        "field": "accountType",
+        "operator": "==",
+        "value": "business"
+      },
+      "cssClass": "col-6"
+    },
+    {
+      "name": "taxId",
+      "type": "text",
+      "label": "Tax ID",
+      "placeholder": "XX-XXXXXXX",
+      "validators": [
+        {
+          "name": "required"
+        },
+        {
+          "name": "pattern",
+          "value": "^\\d{2}-\\d{7}$",
+          "message": "Tax ID format: XX-XXXXXXX"
+        }
+      ],
+      "showIf": {
+        "field": "accountType",
+        "operator": "==",
+        "value": "business"
+      },
+      "cssClass": "col-6",
+      "mask": "99-9999999"
+    },
+    {
+      "name": "referralCode",
+      "type": "text",
+      "label": "Referral Code (Optional)",
+      "placeholder": "Enter referral code if you have one",
+      "cssClass": "col-12",
+      "description": "Have a referral code? Enter it here to get benefits"
+    }
+  ]
+}

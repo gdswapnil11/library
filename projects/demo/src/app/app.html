@@ -1,0 +1,13 @@
+<div class="container">
+  <h1>Dynamic Forms Library Demo</h1>
+  
+  <lib-dynamic-form
+    [fields]="formConfig"
+    [submitButtonText]="'Register'"
+    [resetButtonText]="'Clear'"
+    [showResetButton]="true"
+    (formSubmit)="onSubmit($event)"
+    (formChange)="onChange($event)"
+    (formReset)="onReset()"
+  ></lib-dynamic-form>
+</div>

@@ -1,0 +1,142 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="dynamic-form">
+    <div class="form-fields">
+        @for (field of fields; track field.name) {
+        @if (isFieldVisible(field)) {
+        <div class="form-field" [ngClass]="field.cssClass">
+
+            <!-- Text/Email/Password/Number Input -->
+            @if (field.type === 'text' || field.type === 'email' || field.type === 'password' || field.type ===
+            'number') {
+            <label [for]="field.name" class="field-label">
+                {{ field.label }}
+                @if (field.isRequired) {
+                <span class="required">*</span>
+                }
+            </label>
+            <input [id]="field.name" [type]="field.type" [formControlName]="field.name"
+                [placeholder]="field.placeholder || ''" class="field-input"
+                [class.invalid]="getControl(field.name)?.invalid && getControl(field.name)?.touched" />
+            <ng-container
+                *ngTemplateOutlet="validationErrors; context: { field: field, control: form.get(field.name) }"></ng-container>
+
+            }
+
+            <!-- Textarea -->
+            @if (field.type === 'textarea') {
+            <label [for]="field.name" class="field-label">
+                {{ field.label }}
+                @if (field.isRequired) {
+                <span class="required">*</span>
+                }
+            </label>
+            <textarea [id]="field.name" [formControlName]="field.name" [placeholder]="field.placeholder || ''"
+                class="field-textarea" rows="4"
+                [class.invalid]="getControl(field.name)?.invalid && getControl(field.name)?.touched"></textarea>
+
+            <ng-container
+                *ngTemplateOutlet="validationErrors; context: { field: field, control: form.get(field.name) }"></ng-container>
+
+            }
+
+            <!-- Select -->
+            @if (field.type === 'select') {
+            <label [for]="field.name" class="field-label">
+                {{ field.label }}
+                @if (field.isRequired) {
+                <span class="required">*</span>
+                }
+            </label>
+            <select [id]="field.name" [formControlName]="field.name" class="field-select"
+                [class.invalid]="getControl(field.name)?.invalid && getControl(field.name)?.touched">
+                <option value="">Select {{ field.label }}</option>
+                @for (option of field.options; track option.value) {
+                <option [value]="option.value">{{ option.label }}</option>
+                }
+            </select>
+            <ng-container
+                *ngTemplateOutlet="validationErrors; context: { field: field, control: form.get(field.name) }"></ng-container>
+
+            }
+
+            <!-- Radio -->
+            @if (field.type === 'radio') {
+            <div class="field-label">
+                {{ field.label }}
+                @if (field.isRequired) {
+                <span class="required">*</span>
+                }
+            </div>
+            <div class="radio-group">
+                @for (option of field.options; track option.value) {
+                <label class="radio-label">
+                    <input type="radio" [formControlName]="field.name" [value]="option.value" class="radio-input" />
+                    <span>{{ option.label }}</span>
+                </label>
+                }
+            </div>
+            <ng-container
+                *ngTemplateOutlet="validationErrors; context: { field: field, control: form.get(field.name) }"></ng-container>
+
+            }
+
+            <!-- Checkbox -->
+            @if (field.type === 'checkbox') {
+            <label class="checkbox-label">
+                <input type="checkbox" [formControlName]="field.name" class="checkbox-input" />
+                <span>{{ field.label }}</span>
+                @if (field.isRequired) {
+                <span class="required">*</span>
+                }
+            </label>
+            <ng-container
+                *ngTemplateOutlet="validationErrors; context: { field: field, control: form.get(field.name) }"></ng-container>
+            }
+
+            <!-- Date -->
+            @if (field.type === 'date') {
+            <label [for]="field.name" class="field-label">
+                {{ field.label }}
+                @if (field.isRequired) {
+                <span class="required">*</span>
+                }
+            </label>
+            <input [id]="field.name" type="date" [formControlName]="field.name" class="field-input"
+                [class.invalid]="getControl(field.name)?.invalid && getControl(field.name)?.touched" />
+            <ng-container
+                *ngTemplateOutlet="validationErrors; context: { field: field, control: form.get(field.name) }"></ng-container>
+            }
+
+        </div>
+        }
+        }
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+            {{ submitButtonText }}
+        </button>
+        @if (showResetButton) {
+        <button type="button" class="btn btn-secondary" (click)="onReset()">
+            {{ resetButtonText }}
+        </button>
+        }
+    </div>
+</form>
+
+
+<!-- Validation Messages template -->
+<ng-template #validationErrors let-field="field" let-control="control">
+    @if (control?.invalid && control?.touched) {
+    <div class="field-error">@if (form.get(field.name)?.invalid && form.get(field.name)?.touched) {
+        <div class="field-error">
+            @if (form.get(field.name)?.errors?.['required']) {
+            <span>{{ field.label }} is required</span>
+            }
+            @if (form.get(field.name)?.errors?.['email']) {
+            <span>{{ field.label }} must be a valid email</span>
+            }
+        </div>
+        }
+    </div>
+    }
+</ng-template>
