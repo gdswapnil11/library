@@ -1,63 +1,243 @@
-# DynamicForms
+# Angular Dynamic Forms Library
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.0.
+JSON-driven dynamic forms for Angular with Reactive Forms.
 
-## Code scaffolding
+[![npm version](https://img.shields.io/npm/v/@your-org/angular-dynamic-forms.svg)](https://www.npmjs.com/package/@your-org/angular-dynamic-forms)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Features
 
-```bash
-ng generate component component-name
-```
+✅ 19+ field types | ✅ JSON config | ✅ Reactive Forms | ✅ Built-in validation | ✅ Conditional fields | ✅ TypeScript
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the library, run:
+## Install
 
 ```bash
-ng build dynamic-forms
+npm install @your-org/angular-dynamic-forms
 ```
 
-This command will compile your project, and the build artifacts will be placed in the `dist/` directory.
+## Usage
 
-### Publishing the Library
+### 1. Import Module
 
-Once the project is built, you can publish your library by following these steps:
+```typescript
+import { DynamicFormsModule } from '@your-org/angular-dynamic-forms';
 
-1. Navigate to the `dist` directory:
-   ```bash
-   cd dist/dynamic-forms
-   ```
-
-2. Run the `npm publish` command to publish your library to the npm registry:
-   ```bash
-   npm publish
-   ```
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+@NgModule({
+  imports: [DynamicFormsModule]
+})
+export class AppModule { }
 ```
 
-## Running end-to-end tests
+### 2. Define Form
 
-For end-to-end (e2e) testing, run:
+```typescript
+import { FieldConfig } from '@your-org/angular-dynamic-forms';
 
-```bash
-ng e2e
+export class MyComponent {
+  formConfig: FieldConfig[] = [
+    {
+      name: 'username',
+      type: 'text',
+      label: 'Username',
+      validators: [{ name: 'required' }]
+    },
+    {
+      name: 'email',
+      type: 'email',
+      label: 'Email',
+      validators: [
+        { name: 'required' },
+        { name: 'email', message: 'Invalid email' }
+      ]
+    },
+    {
+      name: 'password',
+      type: 'password',
+      label: 'Password',
+      validators: [
+        { name: 'required' },
+        { name: 'minLength', value: 8 }
+      ]
+    },
+    {
+      name: 'country',
+      type: 'select',
+      label: 'Country',
+      options: [
+        { label: 'USA', value: 'US' },
+        { label: 'UK', value: 'UK' }
+      ]
+    },
+    {
+      name: 'agree',
+      type: 'checkbox',
+      label: 'I agree to terms',
+      validators: [{ name: 'required' }]
+    }
+  ];
+
+  onSubmit(data: any) {
+    console.log('Form submitted:', data);
+  }
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+### 3. Use Component
 
-## Additional Resources
+```html
+<lib-dynamic-form
+  [fields]="formConfig"
+  [submitButtonText]="'Submit'"
+  (formSubmit)="onSubmit($event)"
+></lib-dynamic-form>
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Field Types
+
+`text` | `email` | `password` | `number` | `tel` | `url` | `textarea` | `select` | `radio` | `checkbox` | `date` | `time` | `file`
+
+## Validators
+
+`required` | `email` | `minLength` | `maxLength` | `min` | `max` | `pattern`
+
+## Conditional Fields
+
+```typescript
+{
+  name: 'company',
+  type: 'text',
+  label: 'Company Name',
+  showIf: {
+    field: 'accountType',
+    operator: '==',
+    value: 'business'
+  }
+}
+```
+
+## Custom Validation Messages
+
+```typescript
+{
+  name: 'email',
+  type: 'email',
+  label: 'Email',
+  validators: [
+    { name: 'required', message: 'Email is required' },
+    { name: 'email', message: 'Enter valid email' }
+  ]
+}
+```
+
+## Complete Example
+
+```typescript
+import { Component } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { FieldConfig } from '@your-org/angular-dynamic-forms';
+
+@Component({
+  selector: 'app-register',
+  template: `
+    <div class="container">
+      <h1>Register</h1>
+      <lib-dynamic-form
+        [fields]="form"
+        [submitButtonText]="'Register'"
+        (formSubmit)="register($event)"
+      ></lib-dynamic-form>
+    </div>
+  `
+})
+export class RegisterComponent {
+  form: FieldConfig[] = [
+    {
+      name: 'name',
+      type: 'text',
+      label: 'Full Name',
+      validators: [{ name: 'required' }]
+    },
+    {
+      name: 'email',
+      type: 'email',
+      label: 'Email',
+      validators: [{ name: 'required' }, { name: 'email' }]
+    },
+    {
+      name: 'password',
+      type: 'password',
+      label: 'Password',
+      validators: [
+        { name: 'required' },
+        { name: 'minLength', value: 8 }
+      ]
+    },
+    {
+      name: 'gender',
+      type: 'radio',
+      label: 'Gender',
+      options: [
+        { label: 'Male', value: 'male' },
+        { label: 'Female', value: 'female' }
+      ]
+    },
+    {
+      name: 'subscribe',
+      type: 'checkbox',
+      label: 'Subscribe to newsletter'
+    }
+  ];
+
+  constructor(private http: HttpClient) {}
+
+  register(data: any) {
+    this.http.post('/api/register', data).subscribe(
+      res => console.log('Success!', res),
+      err => console.error('Error', err)
+    );
+  }
+}
+```
+
+## API
+
+### Inputs
+
+| Input | Type | Default |
+|-------|------|---------|
+| `fields` | `FieldConfig[]` | `[]` |
+| `submitButtonText` | `string` | `'Submit'` |
+| `resetButtonText` | `string` | `'Reset'` |
+| `showResetButton` | `boolean` | `true` |
+
+### Outputs
+
+| Output | Emits |
+|--------|-------|
+| `formSubmit` | Form value (if valid) |
+| `formChange` | Form value (on change) |
+| `formReset` | void |
+
+## Browser Support
+
+Chrome | Firefox | Safari | Edge (latest versions)
+
+## Angular Compatibility
+
+Angular 17+ (17, 18, 19, 20)
+
+## License
+
+MIT
+
+## Links
+
+- [GitHub](https://github.com/your-username/angular-dynamic-forms)
+- [NPM](https://www.npmjs.com/package/@your-org/angular-dynamic-forms)
+- [Issues](https://github.com/your-username/angular-dynamic-forms/issues)
+
+## Support
+
+⭐ If helpful, please star the repo!
+
+Issues? [Open an issue](https://github.com/your-username/angular-dynamic-forms/issues)

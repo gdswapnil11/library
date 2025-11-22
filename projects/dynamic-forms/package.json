@@ -1,6 +1,9 @@
 {
-  "name": "dynamic-forms",
+  "name": "lib-dynamic-forms",
   "version": "0.0.1",
+  "author": "Swapnil Muley",
+  "license": "MIT",
+  "keywords": ["angular", "library"],
   "peerDependencies": {
     "@angular/common": "^20.3.0",
     "@angular/core": "^20.3.0"
