@@ -5,10 +5,27 @@ import { takeUntil } from 'rxjs/operators';
 import { FieldConfig } from '../../models/field-config.interface';
 import { DynamicFormBuilderService } from '../../services/form-builder.service';
 import { CommonModule } from '@angular/common';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
 
 @Component({
   selector: 'lib-dynamic-form',
-  imports: [ReactiveFormsModule, FormsModule, CommonModule],
+  imports: [ReactiveFormsModule, FormsModule, CommonModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatRadioModule,
+    MatCheckboxModule,
+    MatButtonModule,
+    MatDatepickerModule,
+    MatNativeDateModule
+  ],
   templateUrl: './dynamic-form.html',
   styleUrl: './dynamic-form.css',
 })
@@ -117,5 +134,24 @@ export class DynamicForm {
 
   getControl(fieldName: string) {
     return this.form.get(fieldName);
+  }
+
+  groupedFields() {
+    const groups: { name: string; fields: FieldConfig[] }[] = [];
+    const map = new Map<string, FieldConfig[]>();
+    (this.fields || []).forEach((f) => {
+      const key = (f as any).category || 'General';
+      if (!map.has(key)) map.set(key, []);
+      map.get(key)!.push(f);
+    });
+    map.forEach((fields, name) => groups.push({ name, fields }));
+    return groups;
+  }
+
+  // track collapsed state for categories
+  collapsedGroups: Record<string, boolean> = {};
+
+  toggleGroup(name: string) {
+    this.collapsedGroups[name] = !this.collapsedGroups[name];
   }
 }

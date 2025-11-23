@@ -57,3 +57,29 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Added: Angular Material
+
+This workspace now includes optional Angular Material support used by the demo and the dynamic-forms library examples.
+
+- Installed packages: `@angular/material`, `@angular/cdk`, `@angular/animations` (major version aligned with the workspace Angular version).
+- The Material prebuilt theme is added to the CLI `styles` array so it is included globally.
+
+If you clone this repo and want to enable Material locally, run:
+
+```bash
+npm install
+# (if Material not already installed locally)
+npm install @angular/material @angular/cdk @angular/animations --save
+ng add @angular/material
+```
+
+Recommended manual checks after running `ng add`:
+
+- Confirm the theme is present in `angular.json` under the app `styles` array (the repo already adds it).
+- Ensure `BrowserAnimationsModule` (or zone-less alternative) is provided to the app. The demo uses `importProvidersFrom(BrowserAnimationsModule)` in `projects/demo/src/app/app.config.ts`.
+
+Notes:
+
+- The dynamic-forms library components were updated to use Angular Material components (e.g. `mat-form-field`, `mat-select`, `mat-radio-button`, `mat-checkbox`, `mat-datepicker`, `mat-button`). If you use the library without Material installed, components will fall back to native styling. Install Material to get the full Material look-and-feel.
+- If you prefer a custom theme, replace the prebuilt theme with your SCSS-based theme and configure it in the global styles.

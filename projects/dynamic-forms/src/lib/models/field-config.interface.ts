@@ -16,11 +16,13 @@ export interface FieldConfig {
   placeholder?: string;
   value?: any;
   disabled?: boolean;
+  category?: string;
   validators?: ValidatorConfig[];
   options?: FieldOption[];
   cssClass?: string;
   showIf?: ConditionalConfig;
   isRequired?: boolean;
+  errorMessage?: string;
 }
 
 export interface FieldOption {
