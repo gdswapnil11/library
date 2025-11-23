@@ -1,9 +1,18 @@
 {
   "name": "lib-dynamic-forms",
-  "version": "0.0.1",
+  "version": "0.0.10",
   "author": "Swapnil Muley",
   "license": "MIT",
-  "keywords": ["angular", "library"],
+  "private": false,
+  "description": "An Angular library for creating dynamic and configurable forms using JSON schema.",
+  "keywords": [
+    "angular",
+    "library",
+    "dynamic",
+    "forms",
+    "reactive-forms",
+    "json driven Forms"
+  ],
   "peerDependencies": {
     "@angular/common": "^20.3.0",
     "@angular/core": "^20.3.0"

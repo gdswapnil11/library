@@ -1,4 +1,4 @@
-# Angular Dynamic Forms Library
+# Angular Dynamic Forms Library 
 
 JSON-driven dynamic forms for Angular with Reactive Forms.
 
@@ -12,7 +12,7 @@ JSON-driven dynamic forms for Angular with Reactive Forms.
 ## Install
 
 ```bash
-npm install @your-org/angular-dynamic-forms
+npm install lib-dynamic-forms
 ```
 
 ## Usage
@@ -20,10 +20,10 @@ npm install @your-org/angular-dynamic-forms
 ### 1. Import Module
 
 ```typescript
-import { DynamicFormsModule } from '@your-org/angular-dynamic-forms';
+import { DynamicForm } from 'dynamic-forms';
 
 @NgModule({
-  imports: [DynamicFormsModule]
+  imports: [DynamicForm]
 })
 export class AppModule { }
 ```
@@ -31,7 +31,7 @@ export class AppModule { }
 ### 2. Define Form
 
 ```typescript
-import { FieldConfig } from '@your-org/angular-dynamic-forms';
+import { FieldConfig, DynamicForm } from 'dynamic-forms';
 
 export class MyComponent {
   formConfig: FieldConfig[] = [
@@ -85,11 +85,15 @@ export class MyComponent {
 ### 3. Use Component
 
 ```html
-<lib-dynamic-form
+ <lib-dynamic-form
   [fields]="formConfig"
-  [submitButtonText]="'Submit'"
+  [submitButtonText]="'Register'"
+  [resetButtonText]="'Clear'"
+  [showResetButton]="true"
   (formSubmit)="onSubmit($event)"
-></lib-dynamic-form>
+  (formChange)="onChange($event)"
+  (formReset)="onReset()">
+</lib-dynamic-form>
 ```
 
 ## Field Types
@@ -128,77 +132,6 @@ export class MyComponent {
   ]
 }
 ```
-
-## Complete Example
-
-```typescript
-import { Component } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { FieldConfig } from '@your-org/angular-dynamic-forms';
-
-@Component({
-  selector: 'app-register',
-  template: `
-    <div class="container">
-      <h1>Register</h1>
-      <lib-dynamic-form
-        [fields]="form"
-        [submitButtonText]="'Register'"
-        (formSubmit)="register($event)"
-      ></lib-dynamic-form>
-    </div>
-  `
-})
-export class RegisterComponent {
-  form: FieldConfig[] = [
-    {
-      name: 'name',
-      type: 'text',
-      label: 'Full Name',
-      validators: [{ name: 'required' }]
-    },
-    {
-      name: 'email',
-      type: 'email',
-      label: 'Email',
-      validators: [{ name: 'required' }, { name: 'email' }]
-    },
-    {
-      name: 'password',
-      type: 'password',
-      label: 'Password',
-      validators: [
-        { name: 'required' },
-        { name: 'minLength', value: 8 }
-      ]
-    },
-    {
-      name: 'gender',
-      type: 'radio',
-      label: 'Gender',
-      options: [
-        { label: 'Male', value: 'male' },
-        { label: 'Female', value: 'female' }
-      ]
-    },
-    {
-      name: 'subscribe',
-      type: 'checkbox',
-      label: 'Subscribe to newsletter'
-    }
-  ];
-
-  constructor(private http: HttpClient) {}
-
-  register(data: any) {
-    this.http.post('/api/register', data).subscribe(
-      res => console.log('Success!', res),
-      err => console.error('Error', err)
-    );
-  }
-}
-```
-
 ## API
 
 ### Inputs
@@ -226,18 +159,31 @@ Chrome | Firefox | Safari | Edge (latest versions)
 
 Angular 17+ (17, 18, 19, 20)
 
+## Optional: Angular Material styling
+
+This library's demo and example `DynamicForm` component were updated to demonstrate Angular Material-based controls. To use the Material-styled controls you should install the Material packages and enable animations in your application:
+
+```bash
+npm install @angular/material @angular/cdk @angular/animations --save
+ng add @angular/material
+```
+
+After running the schematic, ensure your app provides animations (the demo app uses `importProvidersFrom(BrowserAnimationsModule)` in `projects/demo/src/app/app.config.ts`). The library's components import Material modules locally, so no additional module wiring in your host app is required beyond installing the packages and providing animations.
+
+If you do not install Angular Material, the library will continue to work using native controls and the library's CSS.
+
 ## License
 
 MIT
 
 ## Links
 
-- [GitHub](https://github.com/your-username/angular-dynamic-forms)
-- [NPM](https://www.npmjs.com/package/@your-org/angular-dynamic-forms)
-- [Issues](https://github.com/your-username/angular-dynamic-forms/issues)
+- [GitHub](https://github.com/gdswapnil11/library)
+- [NPM](https://www.npmjs.com/package/lib-dynamic-forms)
+- [Issues](https://github.com/gdswapnil11/angular-dynamic-forms/issues)
 
 ## Support
 
 ⭐ If helpful, please star the repo!
 
-Issues? [Open an issue](https://github.com/your-username/angular-dynamic-forms/issues)
+Issues? [Open an issue](https://github.com/gdswapnil11/angular-dynamic-forms/issues)

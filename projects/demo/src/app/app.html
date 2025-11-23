@@ -1,13 +1,24 @@
 <div class="container">
   <h1>Dynamic Forms Library Demo</h1>
-  
-  <lib-dynamic-form
-    [fields]="formConfig"
-    [submitButtonText]="'Register'"
-    [resetButtonText]="'Clear'"
-    [showResetButton]="true"
-    (formSubmit)="onSubmit($event)"
-    (formChange)="onChange($event)"
-    (formReset)="onReset()"
-  ></lib-dynamic-form>
+
+  <div class="split">
+    <div class="left">
+      <lib-dynamic-form
+        [fields]="formConfig"
+        [submitButtonText]="'Register'"
+        [resetButtonText]="'Clear'"
+        [showResetButton]="true"
+        (formSubmit)="onSubmit($event)"
+        (formChange)="onChange($event)"
+        (formReset)="onReset()"
+      ></lib-dynamic-form>
+    </div>
+
+    <div class="right">
+      <h3>Form Data (live)</h3>
+      <div class="json-container">
+          <pre class="json">{{ currentFormValue() | json }}</pre>
+      </div>
+    </div>
+  </div>
 </div>
